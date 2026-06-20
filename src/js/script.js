@@ -122,6 +122,10 @@ document.querySelectorAll('.stat-counter[data-count]').forEach(el => {
         scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
     });
 });
+gsap.from('.resume-btn', {
+    opacity: 0, y: 20, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: '.resume-btn', start: 'top 90%', toggleActions: 'play none none none' }
+});
 
 /* Timeline */
 document.querySelectorAll('.timeline-item').forEach((el, i) => {
@@ -385,12 +389,18 @@ hamburger.addEventListener('click', () => {
     }
 });
 
-document.querySelectorAll('.mobile-link').forEach(link => {
+document.querySelectorAll('.mobile-link, #mobile-menu-resume').forEach(link => {
     link.addEventListener('click', () => {
         if (menuOpen) {
             hamburger.click();
         }
     });
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100 && menuOpen) {
+        hamburger.click();
+    }
 });
 
 /* Contact form */
