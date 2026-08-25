@@ -8,6 +8,7 @@
 	--ash-600: #555555;
 	--ash-800: #1c1c1c;
 	--ash-900: #0e0e0e;
+	--page-max-width: 1320px;
 }
 
 *,
@@ -85,8 +86,9 @@ body {
 	top: 0;
 	left: 0;
 	right: 0;
+	width: min(calc(100% - 20px), var(--page-max-width));
 	z-index: 9980;
-	margin: 10px;
+	margin: 10px auto 0;
 	padding: 1rem 2rem;
 	display: flex;
 	align-items: center;
@@ -282,9 +284,7 @@ section {
 .hero-grid-bg {
 	position: absolute;
 	inset: 0;
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+	background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 	background-size: 60px 60px;
 	transform-origin: top left;
 	will-change: transform;
@@ -295,9 +295,7 @@ section {
 	width: 500px;
 	height: 500px;
 	border-radius: 50%;
-	background: radial-gradient(circle,
-			rgba(255, 255, 255, 0.08) 0%,
-			transparent 80%);
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 80%);
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
@@ -310,6 +308,9 @@ section {
 	z-index: 2;
 	margin-top: 5rem;
 	margin-right: 2.5rem;
+	width: min(100%, var(--page-max-width));
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .hero-label {
@@ -554,14 +555,15 @@ section {
 
 .marquee-track {
 	display: flex;
+	width: max-content;
 	white-space: nowrap;
+	animation: marquee 18s linear infinite;
 }
 
-.marquee-inner {
+.marquee-group {
 	display: flex;
 	gap: 4rem;
 	flex-shrink: 0;
-	animation: marquee 18s linear infinite;
 }
 
 @keyframes marquee {
@@ -594,7 +596,21 @@ section {
 /* About */
 #about {
 	padding: 8rem 2.5rem;
-	background: var(--void);
+	background: var(--ash-900);
+}
+
+.section-label,
+.section-title,
+.resume-btn-container,
+.about-grid,
+.timeline,
+.skill-categories,
+.projects-grid,
+.github-stats-grid,
+.contact-grid {
+	width: min(100%, var(--page-max-width));
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .about-grid {
@@ -669,7 +685,7 @@ section {
 }
 
 .stat-cell {
-	background: var(--void);
+	background: var(--ash-900);
 	padding: 1.5rem;
 }
 
@@ -692,7 +708,7 @@ section {
 /* Education */
 #education {
 	padding: 8rem 2.5rem;
-	background: var(--ash-900);
+	background: var(--void);
 }
 
 .timeline {
@@ -780,6 +796,12 @@ section {
 	color: var(--ash-400);
 	border: 1px solid var(--ash-800);
 	padding: 0.3rem 0.7rem;
+}
+
+/* Experience */
+#experience {
+	padding: 8rem 2.5rem;
+	background: var(--ash-900);
 }
 
 /* Skills */
@@ -1053,6 +1075,53 @@ section {
 	margin-bottom: 3rem;
 }
 
+.contact-mail {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	padding: 0.85rem 1rem;
+	margin-top: -0.25rem;
+	margin-bottom: 2rem;
+	border: 1px solid var(--ash-800);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.02);
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+	color: var(--ash-400);
+}
+
+.contact-mail span {
+	padding: 0.35rem 0.75rem;
+	border-radius: 999px;
+	background: var(--ghost);
+	color: var(--void);
+	font-size: 0.65rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.contact-mail a {
+	font-family: "Lora", serif;
+	font-size: clamp(1rem, 1.5vw, 1.25rem);
+	letter-spacing: 0;
+	line-height: 1.2;
+	color: var(--ash-100);
+	text-decoration: none;
+	word-break: break-word;
+	padding-bottom: 0.1rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+	transition:
+		border-color 0.3s ease,
+		color 0.3s ease;
+}
+
+.contact-mail a:hover {
+	color: var(--ash-100);
+	border-color: var(--ghost);
+}
+
 .contact-form {
 	display: flex;
 	flex-direction: column;
@@ -1154,14 +1223,20 @@ section {
 
 /* Footer */
 footer {
+	width: 100%;
 	padding: 3.5rem 2.5rem;
 	background: var(--ash-900);
 	border-top: 1px solid var(--ash-800);
+}
+
+.footer-inner {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap-reverse;
 	gap: 5rem;
+	width: min(100%, var(--page-max-width));
+	margin: 0 auto;
 }
 
 footer p {
@@ -1250,7 +1325,7 @@ footer p {
 	}
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
 	.nav-links {
 		display: none;
 	}
