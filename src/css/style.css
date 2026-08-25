@@ -1360,7 +1360,7 @@ footer p {
 }
 
 @media (max-width: 900px) {
-	footer {
+	.footer-inner {
 		justify-content: center;
 		text-align: center;
 	}
