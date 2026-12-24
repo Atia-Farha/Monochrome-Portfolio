@@ -641,7 +641,7 @@ section {
 	inset: 1.5rem;
 	border: 1px solid var(--ash-800);
 	pointer-events: none;
-	background-image: url("/assets/atia-farha-bw.jpg");
+	background-image: url("assets/atia-farha-bw.jpg");
 	background-size: cover;
 	background-position: center;
 }
